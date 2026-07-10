@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-accent: #f97316;
+    --color-accent-hover: #ea6c0b;
+    --color-bg-primary: #080810;
+    --color-bg-card: #0f0f1a;
+    --color-bg-card-hover: #161625;
+    --color-border: #1e1e2e;
+    --color-text-muted: #6b7280;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        background-color: #080810;
+        color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+    *::-webkit-scrollbar {
+        width: 6px;
+    }
+    *::-webkit-scrollbar-track {
+        background: #0f0f1a;
+    }
+    *::-webkit-scrollbar-thumb {
+        background: #2a2a3e;
+        border-radius: 3px;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply bg-orange-500 hover:bg-orange-400 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 inline-flex items-center gap-2 cursor-pointer;
+        box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+    }
+    .btn-primary:hover {
+        box-shadow: 0 0 30px rgba(249, 115, 22, 0.5);
+        transform: translateY(-1px);
+    }
+    .btn-outline {
+        @apply border border-gray-700 hover:border-orange-500 text-gray-300 hover:text-orange-400 font-medium px-6 py-3 rounded-xl transition-all duration-200 inline-flex items-center gap-2 cursor-pointer;
+    }
+    .card {
+        @apply bg-[#0f0f1a] border border-[#1e1e2e] rounded-2xl overflow-hidden transition-all duration-300;
+    }
+    .card:hover {
+        border-color: rgba(249, 115, 22, 0.3);
+        box-shadow: 0 8px 32px rgba(249, 115, 22, 0.1);
+        transform: translateY(-4px);
+    }
+    .input-field {
+        @apply w-full bg-[#0f0f1a] border border-[#1e1e2e] text-white placeholder-gray-500 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500 transition-colors duration-200;
+    }
+    .section-title {
+        @apply text-3xl md:text-4xl font-bold text-white;
+    }
+    .glow-text {
+        background: linear-gradient(135deg, #ffffff 0%, #f97316 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .nav-link {
+        @apply text-gray-400 hover:text-white transition-colors duration-200 font-medium;
+    }
+}
+
+/* Badge base */
+.badge,
+.badge-orange,
+.badge-green,
+.badge-blue,
+.badge-yellow,
+.badge-red,
+.badge-gray {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-width: 1px;
+    border-style: solid;
+}
+.badge-orange { background: rgba(249,115,22,0.15); color: #fb923c; border-color: rgba(249,115,22,0.3); }
+.badge-green  { background: rgba(16,185,129,0.15); color: #34d399; border-color: rgba(16,185,129,0.3); }
+.badge-blue   { background: rgba(59,130,246,0.15); color: #60a5fa; border-color: rgba(59,130,246,0.3); }
+.badge-yellow { background: rgba(234,179,8,0.15);  color: #facc15; border-color: rgba(234,179,8,0.3); }
+.badge-red    { background: rgba(239,68,68,0.15);  color: #f87171; border-color: rgba(239,68,68,0.3); }
+.badge-gray   { background: rgba(107,114,128,0.15);color: #9ca3af; border-color: rgba(107,114,128,0.3); }
+
+/* Glass morphism */
+.glass {
+    background: rgba(15, 15, 26, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Hero gradient */
+.hero-bg {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(249, 115, 22, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 80% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 60%),
+                #080810;
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* Animated gradient border */
+.gradient-border {
+    position: relative;
+}
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.5), transparent, rgba(139, 92, 246, 0.3));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* Period selector */
+.period-btn {
+    @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 border cursor-pointer;
+    border-color: #1e1e2e;
+    color: #9ca3af;
+    background: transparent;
+}
+.period-btn:hover,
+.period-btn.active {
+    background: rgba(249, 115, 22, 0.15);
+    border-color: rgba(249, 115, 22, 0.5);
+    color: #f97316;
+}
+
+/* Quantity input */
+.qty-input {
+    @apply w-16 text-center bg-[#080810] border border-[#1e1e2e] text-white rounded-lg py-2 focus:outline-none focus:border-orange-500;
+}
+
+/* Table admin */
+.admin-table {
+    @apply w-full text-sm;
+}
+.admin-table th {
+    @apply text-left py-3 px-4 text-gray-400 font-medium border-b border-[#1e1e2e] whitespace-nowrap;
+}
+.admin-table td {
+    @apply py-3 px-4 border-b border-[#0f0f1a] text-gray-300;
+}
+.admin-table tr:hover td {
+    @apply bg-[#0f0f1a];
+}
