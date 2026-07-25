@@ -22,15 +22,15 @@ class HomeController extends Controller
             ->get();
 
         $settings = [
-            'company_name'     => Setting::get('company_name', 'РентПро'),
-            'company_tagline'  => Setting::get('company_tagline', 'Аренда оборудования для мероприятий'),
-            'company_about'    => Setting::get('company_about', 'Мы предоставляем высококачественное оборудование в аренду для любых мероприятий — от небольших корпоративов до масштабных фестивалей.'),
-            'phone'            => Setting::get('phone', '+7 (999) 000-00-00'),
-            'telegram'         => Setting::get('telegram', ''),
-            'whatsapp'         => Setting::get('whatsapp', ''),
-            'email'            => Setting::get('email', 'info@rentpro.ru'),
-            'meta_title'       => Setting::get('meta_title', 'РентПро — Аренда палаток, мебели, оборудования для мероприятий'),
-            'meta_description' => Setting::get('meta_description', 'Аренда палаток, столов, стульев, лавок и другого оборудования для мероприятий. Выгодные тарифы, быстрая доставка.'),
+            'company_name'     => Setting::get('company_name', 'AdminRental'),
+            'company_tagline'  => Setting::get('company_tagline', 'Прокат оборудования для кино- и телесъёмок'),
+            'company_about'    => Setting::get('company_about', 'AdminRental — прокат административного оборудования для съёмочных площадок. Доставим на площадку и заберём после съёмки.'),
+            'phone'            => Setting::get('phone', '+7 (926) 245-91-49'),
+            'telegram'         => Setting::get('telegram', 'JoZaza'),
+            'whatsapp'         => Setting::get('whatsapp', '+79262459149'),
+            'email'            => Setting::get('email', 'vakho@vakho.ru'),
+            'meta_title'       => Setting::get('meta_title', 'AdminRental — прокат оборудования для съёмочных площадок'),
+            'meta_description' => Setting::get('meta_description', 'Прокат шатров, мебели, света и оборудования для кино- и телесъёмок. Доставка на площадку, заявка онлайн.'),
         ];
 
         return view('home', compact('categories', 'featuredProducts', 'settings'));

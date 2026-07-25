@@ -23,10 +23,19 @@
             <form action="{{ route('admin.login.post') }}" method="POST">
                 @csrf
                 <div class="mb-4">
+                    <label class="block text-gray-400 text-sm mb-2">Логин</label>
+                    <input type="text" name="login" value="{{ old('login') }}" autofocus
+                           class="input-field {{ $errors->has('login') ? 'border-red-500' : '' }}"
+                           placeholder="Логин" autocomplete="username" required>
+                    @error('login')
+                    <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div class="mb-4">
                     <label class="block text-gray-400 text-sm mb-2">Пароль</label>
-                    <input type="password" name="password" autofocus
+                    <input type="password" name="password"
                            class="input-field {{ $errors->has('password') ? 'border-red-500' : '' }}"
-                           placeholder="Введите пароль">
+                           placeholder="Пароль" autocomplete="current-password" required>
                     @error('password')
                     <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -36,8 +45,6 @@
                 </button>
             </form>
         </div>
-
-        <p class="text-center text-gray-700 text-xs mt-4">Стандартный пароль: <code class="text-orange-500">admin123</code></p>
     </div>
 </body>
 </html>

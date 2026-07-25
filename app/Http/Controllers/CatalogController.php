@@ -33,8 +33,8 @@ class CatalogController extends Controller
             : null;
 
         $settings = [
-            'meta_title'       => Setting::get('catalog_meta_title', 'Каталог аренды — РентПро'),
-            'meta_description' => Setting::get('catalog_meta_description', 'Полный каталог оборудования для аренды: палатки, столы, стулья, лавки и многое другое.'),
+            'meta_title'       => Setting::get('catalog_meta_title', 'Каталог проката — AdminRental'),
+            'meta_description' => Setting::get('catalog_meta_description', 'Каталог оборудования AdminRental для съёмочных площадок: шатры, мебель, свет, грим и буфет.'),
         ];
 
         return view('catalog', compact('categories', 'products', 'activeCategory', 'settings'));

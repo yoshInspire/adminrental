@@ -34,6 +34,7 @@ class OrderController extends Controller
             'start_date' => 'required|date|after_or_equal:today',
             'end_date'   => 'required|date|after_or_equal:start_date',
             'comment'    => 'nullable|string|max:1000',
+            'consent'    => 'accepted',
         ], [
             'name.required'       => 'Укажите ваше имя',
             'phone.required'      => 'Укажите телефон',
@@ -41,6 +42,7 @@ class OrderController extends Controller
             'start_date.after_or_equal' => 'Дата начала не может быть в прошлом',
             'end_date.required'   => 'Укажите дату окончания аренды',
             'end_date.after_or_equal' => 'Дата окончания должна быть не раньше даты начала',
+            'consent.accepted'    => 'Нужно согласие с условиями и обработкой персональных данных',
         ]);
 
         $total = collect($cart)->sum('total_price');

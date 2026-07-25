@@ -12,37 +12,40 @@ class AuthController extends Controller
         if (session('admin_logged_in')) {
             return redirect()->route('admin.dashboard');
         }
+
         return view('admin.login');
     }
 
     public function login(Request $request)
     {
         $request->validate([
+            'login' => 'required|string',
             'password' => 'required|string',
         ]);
 
-        $adminPassword = config('app.admin_password', 'admin123');
+        $expectedLogin = (string) config('app.admin_login');
+        $expectedPassword = (string) config('app.admin_password');
 
-        if ($request->password === $adminPassword) {
+        if ($expectedPassword === '') {
+            return back()->withErrors(['password' => 'Админ-пароль не настроен на сервере'])->withInput();
+        }
+
+        $loginOk = hash_equals($expectedLogin, (string) $request->login);
+        $passwordOk = hash_equals($expectedPassword, (string) $request->password);
+
+        if ($loginOk && $passwordOk) {
             session(['admin_logged_in' => true]);
+
             return redirect()->route('admin.dashboard');
         }
 
-        return back()->withErrors(['password' => 'Неверный пароль'])->withInput();
+        return back()->withErrors(['password' => 'Неверный логин или пароль'])->withInput();
     }
 
     public function logout()
     {
         session()->forget('admin_logged_in');
-        return redirect()->route('admin.login');
-    }
 
-    public function changePassword(Request $request)
-    {
-        $request->validate([
-            'new_password' => 'required|string|min:6|confirmed',
-        ]);
-        \App\Models\Setting::set('admin_password', bcrypt($request->new_password));
-        return back()->with('success', 'Пароль изменён');
+        return redirect()->route('admin.login');
     }
 }

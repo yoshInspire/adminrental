@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Оформление заявки — РентПро')
+@section('title', 'Оформление заявки — AdminRental')
 
 @section('content')
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -119,9 +119,18 @@
                         Отправить заявку
                     </button>
 
-                    <p class="text-gray-600 text-xs text-center mt-3 leading-relaxed">
-                        Нажимая кнопку, вы соглашаетесь с условиями аренды. Мы свяжемся с вами для подтверждения.
-                    </p>
+                    <label class="flex items-start gap-2 mt-4 cursor-pointer">
+                        <input type="checkbox" name="consent" value="1" class="mt-1 rounded border-gray-600 bg-[#1a1a2e] text-orange-500 focus:ring-orange-500" {{ old('consent') ? 'checked' : '' }} required>
+                        <span class="text-gray-500 text-xs leading-relaxed">
+                            Соглашаюсь с
+                            <a href="{{ route('terms') }}" target="_blank" class="text-orange-400 hover:underline">условиями аренды</a>,
+                            <a href="{{ route('privacy') }}" target="_blank" class="text-orange-400 hover:underline">политикой конфиденциальности</a>
+                            и
+                            <a href="{{ route('personal-data') }}" target="_blank" class="text-orange-400 hover:underline">обработкой персональных данных</a>.
+                            Мы свяжемся с вами для подтверждения в течение часа в рабочее время.
+                        </span>
+                    </label>
+                    @error('consent')<p class="text-red-400 text-xs mt-2">{{ $message }}</p>@enderror
                 </div>
             </div>
         </div>

@@ -4,6 +4,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\Admin;
 use Illuminate\Support\Facades\Route;
 
@@ -11,6 +12,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog');
 Route::get('/catalog/{slug}', [CatalogController::class, 'show'])->name('product.show');
+
+// Legal
+Route::get('/privacy', [LegalController::class, 'privacy'])->name('privacy');
+Route::get('/personal-data', [LegalController::class, 'personalData'])->name('personal-data');
+Route::get('/terms', [LegalController::class, 'terms'])->name('terms');
 
 // Cart
 Route::get('/cart', [CartController::class, 'index'])->name('cart');

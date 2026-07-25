@@ -29,7 +29,7 @@
             {{-- Badge --}}
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-medium mb-8">
                 <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
-                Прокат оборудования для съёмочных площадок
+                Прокат оборудования для кино- и телесъёмок
             </div>
 
             <h1 class="text-5xl sm:text-6xl md:text-7xl font-black text-white leading-[1.05] mb-6">
