@@ -27,6 +27,7 @@ class LegalController extends Controller
         return view('legal', [
             'title' => $page['title'],
             'body' => $page['body'],
+            'updated' => $page['updated'] ?? null,
         ]);
     }
 }
